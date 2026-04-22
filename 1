@@ -1,0 +1,95 @@
+def health_diagnosis():
+    """
+    Программа для диагностики состояния здоровья на основе температуры, давления и пульса.
+    """
+
+    # Константы для нормальных диапазонов
+    TEMP_NORMAL_MIN = 36.0
+    TEMP_NORMAL_MAX = 37.0
+    PRESSURE_NORMAL_MIN = 110
+    PRESSURE_NORMAL_MAX = 130
+    PULSE_NORMAL_MIN = 60
+    PULSE_NORMAL_MAX = 100
+
+    # Константы для легкого недомогания
+    TEMP_MILD_MIN = 35.0
+    TEMP_MILD_MAX = 38.0
+    PRESSURE_MILD_MIN = 105
+    PRESSURE_MILD_MAX = 140
+    PULSE_MILD_MIN = 55
+    PULSE_MILD_MAX = 110
+
+    try:
+        # Ввод данных с проверкой корректности
+        temperature = float(input("Введите температуру (°C): "))
+        pressure = int(input("Введите верхнее давление: "))
+        pulse = int(input("Введите пульс (уд/мин): "))
+
+        # Проверка на физиологическую возможность значений
+        if temperature < 20 or temperature > 45:
+            print("Ошибка: Некорректное значение температуры")
+            return
+        if pressure < 50 or pressure > 250:
+            print("Ошибка: Некорректное значение давления")
+            return
+        if pulse < 30 or pulse > 200:
+            print("Ошибка: Некорректное значение пульса")
+            return
+
+        # Счетчики отклонений
+        severe_deviations = 0
+        mild_deviations = 0
+
+        # Анализ температуры
+        if TEMP_NORMAL_MIN <= temperature <= TEMP_NORMAL_MAX:
+            pass  # Норма
+        elif TEMP_MILD_MIN <= temperature <= TEMP_MILD_MAX:
+            mild_deviations += 1
+        else:
+            severe_deviations += 1
+
+        # Анализ давления
+        if PRESSURE_NORMAL_MIN <= pressure <= PRESSURE_NORMAL_MAX:
+            pass  # Норма
+        elif PRESSURE_MILD_MIN <= pressure <= PRESSURE_MILD_MAX:
+            mild_deviations += 1
+        else:
+            severe_deviations += 1
+
+        # Анализ пульса
+        if PULSE_NORMAL_MIN <= pulse <= PULSE_NORMAL_MAX:
+            pass  # Норма
+        elif PULSE_MILD_MIN <= pulse <= PULSE_MILD_MAX:
+            mild_deviations += 1
+        else:
+            severe_deviations += 1
+
+        # Диагностика состояния
+        print("\n" + "=" * 40)
+        print("РЕЗУЛЬТАТ ДИАГНОСТИКИ")
+        print("=" * 40)
+
+        if severe_deviations >= 1 or mild_deviations >= 2:
+            print("РЕКОМЕНДУЕТСЯ ОБРАТИТЬСЯ К ВРАЧУ")
+            print(f"Значительные отклонения: {severe_deviations}")
+            print(f"Незначительные отклонения: {mild_deviations}")
+        elif mild_deviations >= 1:
+            print("ЛЕГКОЕ НЕДОМОГАНИЕ")
+            print("Рекомендуется отдых и наблюдение")
+        else:
+            print("НОРМАЛЬНОЕ СОСТОЯНИЕ")
+            print("Все показатели в норме")
+
+        # Детальная информация о показателях
+        print(f"\nДетализация:")
+        print(f"Температура: {temperature}°C")
+        print(f"Давление: {pressure}")
+        print(f"Пульс: {pulse} уд/мин")
+
+    except ValueError:
+        print("Ошибка: Введите числовые значения")
+
+
+# Запуск программы
+if __name__ == "__main__":
+    health_diagnosis()
