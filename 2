@@ -1,0 +1,16 @@
+# Задача 2. Реализация рулетки (определение цвета по номеру кармана)
+
+pocket = int(input("Номер кармана: "))
+
+if pocket == 0:
+    print("зеленый")
+elif 1 <= pocket <= 36:
+    if ((1 <= pocket <= 10 and pocket % 2 == 1) or
+        (11 <= pocket <= 18 and pocket % 2 == 0) or
+        (19 <= pocket <= 28 and pocket % 2 == 1) or
+        (29 <= pocket <= 36 and pocket % 2 == 0)):
+        print("красный")
+    else:
+        print("черный")
+else:
+    print("ошибка ввода")
